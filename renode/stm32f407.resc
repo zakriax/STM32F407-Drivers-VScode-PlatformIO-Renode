@@ -1,0 +1,27 @@
+
+:name: STM32F407 Discovery
+:description: STM32F407 GPIO LED blinking simulation.
+
+using sysbus
+
+$name?="STM32F407_Discovery"
+
+mach create $name
+
+machine LoadPlatformDescription @platforms/boards/stm32f4_discovery-kit.repl
+
+cpu PerformanceInMips 125
+
+# Monitor USART2
+showAnalyzer sysbus.usart2
+
+# Monitor onboard green LED (PD12)
+logLevel -1 gpioPortD.UserLED
+
+# Load PlatformIO firmware
+$bin?=@.pio/build/disco_f407vg/firmware.elf
+
+sysbus LoadELF $bin
+
+# Start simulation
+start
