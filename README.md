@@ -63,6 +63,8 @@ The main application integrates GPIO, USART2, and DMA functionality.
 
 This demonstrates both polling-based and DMA-based serial transmission within a single firmware application.
 
+**Note:** The USART driver provides polling-based receive functionality, but the current application demonstrates and verifies transmission only.
+
 ## Project Structure
 
 ```text
@@ -91,6 +93,7 @@ STM32F407-Drivers/
 ├── .vscode/
 │   └── extensions.json
 │
+├── LICENSE
 ├── platformio.ini
 └── .gitignore
 ```
@@ -213,7 +216,6 @@ The firmware was successfully compiled using PlatformIO and executed in Renode.
 |---|---:|
 | Build status | SUCCESS |
 | Build configuration | Release |
-| Build duration | 1.46 seconds |
 | RAM usage | 28 bytes |
 | Flash usage | 2,352 bytes |
 
